@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wgt@400;500;600;700&display=swap');
+body {
+    background-color: #071f2b;
+    color: #74e2db;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+h1 {
+    color: #e5c785;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+h2 {
+    color: #e5c785;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2em;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.codexus-intro {
+    background-color: #123b4a;
+    border: 1px solid #74e2db;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.codexus-vocabulary,
+.codexus-archive {
+    background-color: #123b4a;
+    border: 1px solid #74e2db;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.codexus-intro,
+.codexus-vocabulary,
+.codexus-archive {
+     clip-path: polygon(
+        15px 0,
+        100% 0,
+        100% calc(100% - 15px),
+        calc(100% - 15px) 100%,
+        0 100%,
+        0 15px
+    )
+}
