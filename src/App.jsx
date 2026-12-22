@@ -1,5 +1,8 @@
 import './Codexus.css'
 function App(_) {
+  function showMessage () {
+    alert("Welcome to the Ætherian Codexus");
+  }
   return (
     <main>
       <h1> Ætherian Codexus</h1>
@@ -11,6 +14,8 @@ function App(_) {
           all cultures, preserve knowledge, and inspire
           unity.
         </p>
+        <button onClick = {showMessage}> Enter The Codexus </button>
+
       </section>
 
       <section
