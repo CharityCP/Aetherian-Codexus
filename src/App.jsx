@@ -1,6 +1,5 @@
-
-import { useState } from 'react'
-import './Codexus.css'
+import LivingAlphabet from './components/LivingAlphabet.jsx'
+import { useState, useEffect, useRef } from 'react'
 
 const museumSections = [
   {
@@ -45,7 +44,16 @@ const vocabulary = [
 
 function App() {
   const [activeSection, setActiveSection] = useState(null)
+  const exhibitRef = useRef(null)
 
+useEffect(() => {
+  if (activeSection && exhibitRef.current) {
+    exhibitRef.current.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }
+}, [activeSection])
   return (
     <main className="codexus">
 
@@ -106,7 +114,7 @@ function App() {
       </section>
 
       {activeSection && (
-        <section className="museum-exhibit">
+       <section className="museum-exhibit" ref={exhibitRef}>
 
           <button
             className="return-button"
@@ -118,7 +126,9 @@ function App() {
           <h2>{activeSection.title}</h2>
           <p>{activeSection.description}</p>
 
-          {activeSection.id === 'vocabulary' ? (
+          {activeSection.id === 'alphabet' ? (
+            <LivingAlphabet />
+          ) : activeSection.id === 'vocabulary' ? (
             <div className="vocabulary-grid">
               {vocabulary.map(entry => (
                 <article key={entry.word}>

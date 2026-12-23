@@ -352,3 +352,95 @@ button:focus-visible {
   height: 100%;
   object-fit: contain;
 }
+
+/* Living Alphabet */
+
+.living-alphabet {
+  padding: 24px 0;
+}
+
+.glyph-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px;
+  margin: 24px 0;
+  background: radial-gradient(
+    ellipse at center,
+    #123e50,
+    #071f2b
+  );
+  border: 1px solid #74e2db;
+  border-radius: 12px;
+}
+
+.featured-letter {
+  color: #e5c785;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+}
+
+.featured-glyph {
+  font-size: 6rem;
+  color: #74e2db;
+  line-height: 1.2;
+  text-shadow: 0 0 25px #74e2db;
+  font-family: 'Segoe UI Symbol', sans-serif;
+}
+
+.glyph-display h3 {
+  color: #e5c785;
+  font-size: 1.8rem;
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.glyph-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 8px;
+  min-height: 140px;
+  background: #0d2938;
+  color: #e5c785;
+  border: 1px solid #32636b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.25s ease;
+}
+
+.glyph-symbol {
+  color: #74e2db;
+  font-family: 'Segoe UI Symbol', sans-serif;
+  font-size: 2.8rem;
+}
+
+.glyph-card:hover,
+.glyph-card.active-glyph {
+  border-color: #e5c785;
+  background: #153e4b;
+  box-shadow: 0 0 16px rgba(116, 226, 219, 0.3);
+}
+
+.glyph-card:focus-visible {
+  outline: 2px solid #e5c785;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-card {
+    transition: none;
+  }
+}
+.museum-exhibit {
+  scroll-margin-top: 24px;
+}
