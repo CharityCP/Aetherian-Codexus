@@ -322,8 +322,8 @@ button:focus-visible {
       90deg,
       rgba(7, 31, 43, 0.88),
       rgba(7, 31, 43, 0.15)
-    ),
-    url('/images/museum-hero.webp');
+    );
+   /* url('/images/museum-hero.webp');*/
 
   background-size: cover;
   background-position: center;
@@ -332,7 +332,7 @@ button:focus-visible {
 /* Future interactive museum artwork */
 
 .codexus-display {
-  position: relative;
+  position:  relative;
   width: 100%;
   max-width: 520px;
   aspect-ratio: 2048 / 2732;
