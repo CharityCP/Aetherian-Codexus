@@ -1,6 +1,6 @@
 import LivingAlphabet from './components/LivingAlphabet.jsx'
 import { useState, useEffect, useRef } from 'react'
-
+import './Codexus.css'
 const museumSections = [
   {
     id: 'alphabet',
