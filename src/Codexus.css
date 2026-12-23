@@ -444,3 +444,132 @@ button:focus-visible {
 .museum-exhibit {
   scroll-margin-top: 24px;
 }
+
+/* Language Challenge Interface */
+
+.alphabet-challenge {
+  padding: clamp(20px, 4vw, 40px);
+  text-align: center;
+  background: linear-gradient(145deg, #102f40, #071f2b);
+  border: 1px solid #74e2db;
+  border-radius: 12px;
+}
+
+.challenge-symbol {
+  font-size: 5rem;
+  color: #e5c785;
+  text-shadow: 0 0 25px rgba(229, 199, 133, 0.5);
+  margin: 24px 0;
+}
+
+.challenge-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.challenge-options button {
+  background: linear-gradient(135deg, #153e50, #0b2534);
+  border: 1px solid #74e2db;
+  color: #74e2db;
+  padding: 20px;
+  min-height: 64px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.challenge-options button:hover:not(:disabled) {
+  border-color: #e5c785;
+  color: #e5c785;
+  box-shadow: 0 0 18px rgba(116, 226, 219, 0.35);
+  transform: translateY(-2px);
+}
+
+.challenge-options button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.challenge-launch,
+.challenge-feedback button,
+.alphabet-challenge > button {
+  background: #e5c785;
+  color: #071f2b;
+  border: 1px solid #e5c785;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 18px 0;
+}
+
+.challenge-launch:hover,
+.challenge-feedback button:hover,
+.alphabet-challenge > button:hover {
+  box-shadow: 0 0 20px rgba(229, 199, 133, 0.5);
+}
+
+.alphabet-challenge button:focus-visible,
+.challenge-launch:focus-visible {
+  outline: 2px solid #e5c785;
+  outline-offset: 4px;
+}
+
+.challenge-feedback {
+  padding: 18px;
+  background: #103344;
+  border: 1px solid #32636b;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-options button {
+    transition: none;
+  }
+
+  .challenge-options button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+.challenge-options button.correct-answer {
+  background: #164536;
+  border-color: #65dba1;
+  color: #a0f5bf;
+  opacity: 1;
+}
+
+.challenge-options button.incorrect-answer {
+  background: #482727;
+  border-color: #ea9292;
+  color: #ffbaba;
+  opacity: 1;
+}
+
+.challenge-progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #e5c785;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.challenge-progress::-webkit-progress-bar {
+  background: #193e4c;
+}
+
+.challenge-progress::-webkit-progress-value {
+  background: #e5c785;
+}
+
+.challenge-progress::-moz-progress-bar {
+  background: #e5c785;
+}

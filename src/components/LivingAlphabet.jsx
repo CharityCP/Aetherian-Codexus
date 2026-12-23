@@ -1,15 +1,40 @@
+import AlphabetChallenge from './AlphabetChallenge.jsx'
 import { useState } from 'react'
 import { alphabet } from '../data/alphabet.js'
 
 function LivingAlphabet() {
   const [selectedGlyph, setSelectedGlyph] = useState(alphabet[0])
+  const [learningMode, setLearningMode] = useState('discovery')
+  if (learningMode === 'challenge') {
+ 
+    return (
+    <div className="living-alphabet">
 
+      <button
+        className="return-button"
+        onClick={() => setLearningMode('discovery')}
+      >
+        Return to Discovery
+      </button>
+
+      <AlphabetChallenge />
+
+    </div>
+  )
+}
+  
   return (
     <div className="living-alphabet">
 
       <h2>The Ætherian Alphabet</h2>
       <p>Select a letter to discover its sound and symbolic meaning.</p>
-
+    
+    <button
+  className="challenge-launch"
+  onClick={() => setLearningMode('challenge')}
+>
+  Start Symbolism Challenge
+</button>
       <div className="glyph-display">
 
         <span className="featured-letter">
