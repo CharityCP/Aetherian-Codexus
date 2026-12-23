@@ -1,55 +1,154 @@
+
+import { useState } from 'react'
 import './Codexus.css'
-function App(_) {
-  function showMessage () {
-    alert("Welcome to the Ætherian Codexus");
+
+const museumSections = [
+  {
+    id: 'alphabet',
+    title: 'Living Alphabet',
+    description: 'Discover the 26 phonetic glyphs of the Ætherian language.'
+  },
+  {
+    id: 'vocabulary',
+    title: 'Vocabulary Library',
+    description: 'Explore the foundational words of Ætherian communication.'
+  },
+  {
+    id: 'translation',
+    title: 'Translation Chamber',
+    description: 'Discover grammar, sentence structure and translation.'
+  },
+  {
+    id: 'cipher',
+    title: 'Cipher Vault',
+    description: 'Apply your language knowledge to encrypted messages.'
+  },
+  {
+    id: 'journey',
+    title: 'Citizen Language Journey',
+    description: 'Develop your language proficiency through progressive challenges.'
+  },
+  {
+    id: 'practice',
+    title: 'Intelligent Practice',
+    description: 'Explore personalized language learning and future AI-assisted instruction.'
   }
+]
+
+const vocabulary = [
+  { word: 'Tal', meaning: 'Create' },
+  { word: 'Lin', meaning: 'Light' },
+  { word: 'Zoi', meaning: 'Time' },
+  { word: 'Kai', meaning: 'Memory' },
+  { word: 'Var', meaning: 'Shadow' }
+]
+
+function App() {
+  const [activeSection, setActiveSection] = useState(null)
+
   return (
-    <main>
-      <h1> Ætherian Codexus</h1>
-      <section
-      className="codexus-intro">
-        <h2> Welcome to the Ætherian Codexus</h2>
+    <main className="codexus">
+
+      <header className="museum-header">
+        <span>UNITY NEXUS</span>
+        <h1>Ætherian Codexus</h1>
+        <p>Language Museum</p>
+      </header>
+
+      <section className="museum-entrance">
+
+        <div className="museum-intro">
+          <span className="museum-label">
+            THE LIVING LANGUAGE
+          </span>
+
+          <h2>Language Beyond Boundaries</h2>
+
+          <p>
+            Discover a universal language created to connect
+            all cultures, preserve knowledge, and inspire unity.
+          </p>
+        </div>
+
+        <div className="codexus-display">
+          <button
+            className="codexus-book"
+            onClick={() => setActiveSection(museumSections[0])}
+          >
+            <span className="book-symbol">Æ</span>
+            <span className="book-title">
+              ÆTHERIAN CODEXUS
+            </span>
+            <span className="book-subtitle">
+              Enter the Language Museum
+            </span>
+          </button>
+        </div>
+
+      </section>
+
+      <section className="museum-navigation">
+        <h2>Explore the Museum</h2>
+
+        <div className="museum-grid">
+          {museumSections.map(section => (
+            <button
+              key={section.id}
+              className="museum-panel"
+              aria-pressed={activeSection?.id === section.id}
+              onClick={() => setActiveSection(section)}
+            >
+              <h3>{section.title}</h3>
+              <p>{section.description}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {activeSection && (
+        <section className="museum-exhibit">
+
+          <button
+            className="return-button"
+            onClick={() => setActiveSection(null)}
+          >
+            Close Exhibit
+          </button>
+
+          <h2>{activeSection.title}</h2>
+          <p>{activeSection.description}</p>
+
+          {activeSection.id === 'vocabulary' ? (
+            <div className="vocabulary-grid">
+              {vocabulary.map(entry => (
+                <article key={entry.word}>
+                  <h3>{entry.word}</h3>
+                  <p>{entry.meaning}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p>This exhibit is in development.</p>
+          )}
+
+        </section>
+      )}
+
+      <section className="cultural-connections">
+        <h2>Cultural Connections</h2>
         <p>
-          Discover a universl lamguage created to connect
-          all cultures, preserve knowledge, and inspire
-          unity.
+          Explore how cultures contribute to communication,
+          shared understanding and unity.
         </p>
-        <button onClick = {showMessage}> Enter The Codexus </button>
-
       </section>
 
-      <section
-      className="codexus-vocabulary">
-        <h2> Foundational Vocabulary</h2>
-        <p> Tal- Create</p>
-        <p> Lin- Light</p>
-        <p> Zoi- Time</p>
-        <p> Kai- Memory</p>
-        <p> Var- Shadow</p>
-      </section>
-      <section
-        className="codexus-archive">
-          <h2> Language Archive</h2>
+      <footer className="museum-footer">
+        <p>Synth Nova Chronicles</p>
+        <p>Created by Charity Perkins</p>
+      </footer>
 
-          <p> Explore the foundations of
-            the Ætherian Communication</p>
-
-            <h3> Glyph Library</h3>
-            <p> Discover the symbols of the Ætherian Language.
-            </p>
-
-            <h3> Grammer & Structure</h3>
-            <p> Learn how the Ætherian words form sentences
-           </p>
-
-           <h3> Cultural Connections</h3>
-           <p>Explore how cultures contribute to
-            the language.
-           </p>
-      </section>
     </main>
   )
-
 }
 
 export default App
