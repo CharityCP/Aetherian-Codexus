@@ -3,7 +3,7 @@ import { vocabulary } from '../data/vocabulary.js'
 import GlyphSequence from './GlyphSequence.jsx'
 import VocabularyChallenge from './VocabularyChallenge.jsx'
 
-const categoryOrder = ['Core Concepts', 'Emotions', 'Actions', 'Pronouns', 'Adjectives']
+const categoryOrder = ['Core Concepts', 'Emotions', 'Actions', 'Pronouns', 'Adjectives', 'Nouns']
 const vocabularyCategories = new Set(vocabulary.map((entry) => entry.category))
 const categories = [
   'All',

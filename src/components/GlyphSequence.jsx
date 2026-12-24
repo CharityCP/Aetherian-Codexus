@@ -10,15 +10,22 @@ function GlyphSequence({ word, className = 'vocabulary-glyph-sequence', label })
       role="img"
       aria-label={label ?? `${word} glyph sequence`}
     >
-      {Array.from(word, (letter, index) => {
-        const baseLetter = letter.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()
-        const entry = glyphsByLetter.get(baseLetter)
-        return entry ? (
-          <span className="vocabulary-sequence-glyph" key={`${letter}-${index}`}>
-            <Glyph entry={entry} />
-          </span>
-        ) : null
-      })}
+      {word.trim().split(/\s+/).filter(Boolean).map((token, tokenIndex) => (
+        <span className="glyph-sequence-word" key={`${token}-${tokenIndex}`}>
+          {Array.from(token, (letter, letterIndex) => {
+            const baseLetter = letter.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()
+            const entry = glyphsByLetter.get(baseLetter)
+            return entry ? (
+              <span
+                className="vocabulary-sequence-glyph"
+                key={`${letter}-${letterIndex}`}
+              >
+                <Glyph entry={entry} />
+              </span>
+            ) : null
+          })}
+        </span>
+      ))}
     </div>
   )
 }
