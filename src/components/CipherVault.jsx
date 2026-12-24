@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { alphabet } from '../data/alphabet.js'
 import { vocabulary } from '../data/vocabulary.js'
 import { curatedSentences, getEnglishTranslation } from '../data/translationSentences.js'
+import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
 import Glyph from './Glyph.jsx'
 import GlyphSequence from './GlyphSequence.jsx'
 
@@ -123,8 +124,25 @@ function CipherLevel({ level, onReturnToVault }) {
   const [wordGuess, setWordGuess] = useState('')
   const [selectedTiles, setSelectedTiles] = useState([])
   const [hintVisible, setHintVisible] = useState(false)
+  const [hintUsed, setHintUsed] = useState(false)
   const [glyphReferenceVisible, setGlyphReferenceVisible] = useState(false)
   const score = Object.values(answers).filter((answer) => answer.isCorrect).length
+  const itemOutcomes = questions.flatMap((question, index) => {
+    const answer = answers[index]
+    if (!answer || level === 'transmission-decoder') return []
+    return [{
+      type: level === 'glyph-decoder' ? 'glyph' : 'vocabulary',
+      id: level === 'glyph-decoder' ? question.entry.letter : question.entry.word,
+      correct: answer.isCorrect,
+      assisted: answer.assisted
+    }]
+  })
+  const startNewAttempt = useChallengeProgress(level, {
+    completed: questionIndex === questions.length,
+    correctAnswers: score,
+    totalAnswers: questions.length,
+    itemOutcomes
+  })
 
   function saveAnswer(response) {
     setAnswers((previousAnswers) => {
@@ -142,6 +160,7 @@ function CipherLevel({ level, onReturnToVault }) {
     setWordGuess('')
     setSelectedTiles([])
     setHintVisible(false)
+    setHintUsed(false)
   }
 
   function retryLevel() {
@@ -151,6 +170,8 @@ function CipherLevel({ level, onReturnToVault }) {
     setWordGuess('')
     setSelectedTiles([])
     setHintVisible(false)
+    setHintUsed(false)
+    startNewAttempt()
   }
 
   function submitWordGuess(event) {
@@ -158,7 +179,7 @@ function CipherLevel({ level, onReturnToVault }) {
     if (answers[questionIndex] !== undefined) return
 
     const isCorrect = normalizeWord(wordGuess) === normalizeWord(question.entry.word)
-    saveAnswer({ isCorrect })
+    saveAnswer({ isCorrect, assisted: hintUsed })
   }
 
   function submitTransmission() {
@@ -266,7 +287,8 @@ function CipherLevel({ level, onReturnToVault }) {
                   if (answer === undefined) {
                     saveAnswer({
                       isCorrect: option.letter === question.entry.letter,
-                      selectedLetter: option.letter
+                      selectedLetter: option.letter,
+                      assisted: hintUsed
                     })
                   }
                 }}
@@ -390,7 +412,10 @@ function CipherLevel({ level, onReturnToVault }) {
             type="button"
             className="cipher-hint-button"
             aria-expanded={hintVisible}
-            onClick={() => setHintVisible((visible) => !visible)}
+            onClick={() => {
+              setHintUsed(true)
+              setHintVisible((visible) => !visible)
+            }}
           >
             {hintVisible ? 'Hide Hint' : 'Show Hint'}
           </button>
@@ -434,8 +459,16 @@ function CipherLevel({ level, onReturnToVault }) {
   )
 }
 
-function CipherVault() {
-  const [activeLevel, setActiveLevel] = useState(null)
+const levelByChallenge = {
+  'glyph-decoder': 'glyph-decoder',
+  'word-cipher': 'word-cipher',
+  'transmission-decoder': 'transmission-decoder'
+}
+
+function CipherVault({ initialChallenge }) {
+  const [activeLevel, setActiveLevel] = useState(
+    () => levelByChallenge[initialChallenge] ?? null
+  )
 
   return (
     <div className="cipher-vault">

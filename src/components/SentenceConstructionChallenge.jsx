@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { curatedSentences, getEnglishTranslation } from '../data/translationSentences.js'
+import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
 import GlyphSequence from './GlyphSequence.jsx'
 
 function shuffle(items) {
@@ -48,6 +49,11 @@ function SentenceConstructionChallenge({ onReturnToChamber }) {
   const [selectedWords, setSelectedWords] = useState([])
   const [answers, setAnswers] = useState({})
   const score = Object.values(answers).filter((response) => response.isCorrect).length
+  const startNewAttempt = useChallengeProgress('sentence-construction', {
+    completed: questionIndex === questions.length,
+    correctAnswers: score,
+    totalAnswers: questions.length
+  })
 
   function selectTile(word) {
     if (answer !== undefined) return
@@ -101,6 +107,7 @@ function SentenceConstructionChallenge({ onReturnToChamber }) {
     setQuestionIndex(0)
     setSelectedWords([])
     setAnswers({})
+    startNewAttempt()
   }
 
   if (questionIndex === questions.length) {

@@ -1,19 +1,23 @@
 import { useState } from 'react'
 import { vocabulary } from '../data/vocabulary.js'
+import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
 import GlyphSequence from './GlyphSequence.jsx'
 
 const challengeModes = {
   aetherianToEnglish: {
+    challengeId: 'vocabulary-aetherian-to-english',
     title: 'Ætherian to English',
     prompt: (entry) => entry.word,
     answer: (entry) => entry.meaning
   },
   englishToAetherian: {
+    challengeId: 'vocabulary-english-to-aetherian',
     title: 'English to Ætherian',
     prompt: (entry) => entry.meaning,
     answer: (entry) => entry.word
   },
   glyphRecognition: {
+    challengeId: 'vocabulary-glyph-recognition',
     title: 'Glyph Recognition',
     prompt: () => null,
     answer: (entry) => entry.meaning
@@ -73,6 +77,22 @@ function VocabularyChallenge({ mode, onReturnToLibrary }) {
       total + (answers[index] === question.entry.word ? 1 : 0),
     0
   )
+  const itemOutcomes = questions.flatMap((question, index) =>
+    answers[index] === undefined
+      ? []
+      : [{
+          type: 'vocabulary',
+          id: question.entry.word,
+          correct: answers[index] === question.entry.word,
+          assisted: false
+        }]
+  )
+  const startNewAttempt = useChallengeProgress(challenge.challengeId, {
+    completed: questionIndex === questions.length,
+    correctAnswers: score,
+    totalAnswers: questions.length,
+    itemOutcomes
+  })
 
   function selectAnswer(answerWord) {
     setAnswers((previousAnswers) => {
@@ -94,6 +114,7 @@ function VocabularyChallenge({ mode, onReturnToLibrary }) {
     setQuestions(createQuestions(challenge))
     setQuestionIndex(0)
     setAnswers({})
+    startNewAttempt()
   }
 
   if (questionIndex === questions.length) {

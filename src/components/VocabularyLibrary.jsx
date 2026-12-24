@@ -18,11 +18,19 @@ const challengeModes = [
   { id: 'glyphRecognition', label: 'Glyph Recognition' }
 ]
 
-function VocabularyLibrary() {
+const challengeModeById = {
+  'vocabulary-aetherian-to-english': 'aetherianToEnglish',
+  'vocabulary-english-to-aetherian': 'englishToAetherian',
+  'vocabulary-glyph-recognition': 'glyphRecognition'
+}
+
+function VocabularyLibrary({ initialChallenge }) {
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
   const [selectedWord, setSelectedWord] = useState(vocabulary[0])
-  const [activeChallenge, setActiveChallenge] = useState(null)
+  const [activeChallenge, setActiveChallenge] = useState(
+    () => challengeModeById[initialChallenge] ?? null
+  )
   const normalizedSearch = search.trim().toLocaleLowerCase()
 
   const filteredVocabulary = vocabulary.filter((entry) => {

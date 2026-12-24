@@ -10,7 +10,7 @@ const subjects = [
   ).values()
 ]
 
-function TranslationChamber() {
+function TranslationChamber({ initialChallenge }) {
   const example = curatedSentences.find(
     (sentence) =>
       sentence.subject.word === 'Suvana' &&
@@ -22,7 +22,9 @@ function TranslationChamber() {
   const [lookupInput, setLookupInput] = useState('')
   const [lookupResult, setLookupResult] = useState(null)
   const [builderMode, setBuilderMode] = useState('beginner')
-  const [sentenceChallengeOpen, setSentenceChallengeOpen] = useState(false)
+  const [sentenceChallengeOpen, setSentenceChallengeOpen] = useState(
+    initialChallenge === 'sentence-construction'
+  )
 
   if (sentenceChallengeOpen) {
     return (

@@ -3,9 +3,12 @@ import { useState } from 'react'
 import { alphabet } from '../data/alphabet.js'
 import Glyph from './Glyph.jsx'
 
-function LivingAlphabet() {
+function LivingAlphabet({ initialChallenge }) {
   const [selectedGlyph, setSelectedGlyph] = useState(alphabet[0])
-  const [learningMode, setLearningMode] = useState('discovery')
+  const [learningMode, setLearningMode] = useState(
+    initialChallenge === 'symbolism-challenge' ? 'challenge' : 'discovery'
+  )
+
   if (learningMode === 'challenge') {
  
     return (

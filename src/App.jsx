@@ -2,6 +2,8 @@ import LivingAlphabet from './components/LivingAlphabet.jsx'
 import VocabularyLibrary from './components/VocabularyLibrary.jsx'
 import TranslationChamber from './components/TranslationChamber.jsx'
 import CipherVault from './components/CipherVault.jsx'
+import CitizenLanguageJourney from './components/CitizenLanguageJourney.jsx'
+import { languageChallenges } from './data/languageProgress.js'
 import { useState, useEffect, useRef } from 'react'
 import './Codexus.css'
 const museumSections = [
@@ -39,16 +41,33 @@ const museumSections = [
 
 function App() {
   const [activeSection, setActiveSection] = useState(null)
+  const [journeyTargetChallenge, setJourneyTargetChallenge] = useState(null)
   const exhibitRef = useRef(null)
 
-useEffect(() => {
-  if (activeSection && exhibitRef.current) {
-    exhibitRef.current.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    })
+  useEffect(() => {
+    if (activeSection && exhibitRef.current) {
+      exhibitRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      })
+    }
+  }, [activeSection])
+
+  function openSection(section) {
+    setJourneyTargetChallenge(null)
+    setActiveSection(section)
   }
-}, [activeSection])
+
+  function navigateToChallenge(challengeId) {
+    const challenge = languageChallenges.find(({ id }) => id === challengeId)
+    const section = museumSections.find(({ id }) => id === challenge?.exhibit)
+    if (!challenge || !section) {
+      throw new Error(`No museum exhibit is configured for challenge "${challengeId}".`)
+    }
+    setJourneyTargetChallenge(challengeId)
+    setActiveSection(section)
+  }
+
   return (
     <main className="codexus">
 
@@ -76,7 +95,7 @@ useEffect(() => {
         <div className="codexus-display">
           <button
             className="codexus-book"
-            onClick={() => setActiveSection(museumSections[0])}
+            onClick={() => openSection(museumSections[0])}
           >
             <span className="book-symbol">Æ</span>
             <span className="book-title">
@@ -99,7 +118,7 @@ useEffect(() => {
               key={section.id}
               className="museum-panel"
               aria-pressed={activeSection?.id === section.id}
-              onClick={() => setActiveSection(section)}
+              onClick={() => openSection(section)}
             >
               <h3>{section.title}</h3>
               <p>{section.description}</p>
@@ -113,7 +132,10 @@ useEffect(() => {
 
           <button
             className="return-button"
-            onClick={() => setActiveSection(null)}
+            onClick={() => {
+              setJourneyTargetChallenge(null)
+              setActiveSection(null)
+            }}
           >
             Close Exhibit
           </button>
@@ -122,13 +144,15 @@ useEffect(() => {
           <p>{activeSection.description}</p>
 
           {activeSection.id === 'alphabet' ? (
-            <LivingAlphabet />
+            <LivingAlphabet initialChallenge={journeyTargetChallenge} />
           ) : activeSection.id === 'vocabulary' ? (
-            <VocabularyLibrary />
+            <VocabularyLibrary initialChallenge={journeyTargetChallenge} />
           ) : activeSection.id === 'translation' ? (
-            <TranslationChamber />
+            <TranslationChamber initialChallenge={journeyTargetChallenge} />
           ) : activeSection.id === 'cipher' ? (
-            <CipherVault />
+            <CipherVault initialChallenge={journeyTargetChallenge} />
+          ) : activeSection.id === 'journey' ? (
+            <CitizenLanguageJourney onNavigate={navigateToChallenge} />
           ) : (
             <p>This exhibit is in development.</p>
           )}

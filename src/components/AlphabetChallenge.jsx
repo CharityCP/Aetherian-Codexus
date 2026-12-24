@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { alphabet } from '../data/alphabet.js'
+import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
 
 function shuffle(items) {
   const shuffled = [...items]
@@ -31,16 +32,33 @@ function AlphabetChallenge() {
   const [questions, setQuestions] = useState(createChallenge)
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState(null)
-  const [score, setScore] = useState(0)
+  const [answers, setAnswers] = useState({})
+  const score = Object.values(answers).filter(Boolean).length
+  const itemOutcomes = questions.flatMap((question, index) =>
+    answers[index] === undefined
+      ? []
+      : [{
+          type: 'glyph',
+          id: question.entry.letter,
+          correct: answers[index],
+          assisted: false
+        }]
+  )
+  const startNewAttempt = useChallengeProgress('symbolism-challenge', {
+    completed: questionIndex === questions.length,
+    correctAnswers: score,
+    totalAnswers: questions.length,
+    itemOutcomes
+  })
 
   function selectAnswer(answer) {
     if (selectedAnswer !== null) return
 
     setSelectedAnswer(answer)
-
-    if (answer === questions[questionIndex].entry.letter) {
-      setScore((previousScore) => previousScore + 1)
-    }
+    setAnswers((previousAnswers) => ({
+      ...previousAnswers,
+      [questionIndex]: answer === questions[questionIndex].entry.letter
+    }))
   }
 
   function nextQuestion() {
@@ -52,7 +70,8 @@ function AlphabetChallenge() {
     setQuestions(createChallenge())
     setQuestionIndex(0)
     setSelectedAnswer(null)
-    setScore(0)
+    setAnswers({})
+    startNewAttempt()
   }
 
   if (questionIndex === questions.length) {
