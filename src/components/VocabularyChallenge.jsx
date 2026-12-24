@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { vocabulary } from '../data/vocabulary.js'
 import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
+import AccessibleGlyphDescription from './AccessibleGlyphDescription.jsx'
 import GlyphSequence from './GlyphSequence.jsx'
 
 const challengeModes = {
@@ -161,7 +162,9 @@ function VocabularyChallenge({ mode, onReturnToLibrary }) {
             word={currentQuestion.entry.word}
             className="vocabulary-glyph-sequence challenge-glyph-sequence"
             label="Identify the meaning of this glyph sequence"
+            hideSpelling
           />
+          <AccessibleGlyphDescription word={currentQuestion.entry.word} />
         </>
       ) : (
         <>

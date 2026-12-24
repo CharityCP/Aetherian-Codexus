@@ -3,6 +3,7 @@ import { alphabet } from '../data/alphabet.js'
 import { vocabulary } from '../data/vocabulary.js'
 import { curatedSentences, getEnglishTranslation } from '../data/translationSentences.js'
 import { useChallengeProgress } from '../hooks/useChallengeProgress.js'
+import AccessibleGlyphDescription from './AccessibleGlyphDescription.jsx'
 import Glyph from './Glyph.jsx'
 import GlyphSequence from './GlyphSequence.jsx'
 
@@ -268,6 +269,7 @@ function CipherLevel({ level, onReturnToVault }) {
           <div className="cipher-single-glyph">
             <Glyph entry={question.entry} featured />
           </div>
+          <AccessibleGlyphDescription word={question.entry.letter} />
           <div className="challenge-options cipher-glyph-options">
             {question.options.map((option) => (
               <button
@@ -307,7 +309,9 @@ function CipherLevel({ level, onReturnToVault }) {
             word={question.entry.word}
             className="vocabulary-glyph-sequence cipher-word-sequence"
             label="Fictional training simulation encoded word"
+            hideSpelling
           />
+          <AccessibleGlyphDescription word={question.entry.word} />
           <GlyphReferencePanel
             visible={glyphReferenceVisible}
             onToggle={() => setGlyphReferenceVisible((visible) => !visible)}
@@ -344,6 +348,14 @@ function CipherLevel({ level, onReturnToVault }) {
             ].join(' ')}
             className="vocabulary-glyph-sequence cipher-transmission-sequence"
             label="Fictional training simulation encoded sentence"
+            hideSpelling
+          />
+          <AccessibleGlyphDescription
+            word={[
+              question.sentence.subject.word,
+              question.sentence.verb.word,
+              question.sentence.object.word
+            ].join(' ')}
           />
           <GlyphReferencePanel
             visible={glyphReferenceVisible}

@@ -1,5 +1,7 @@
 import { vocabulary } from './vocabulary.js'
 
+export { getEnglishTranslation } from './englishTranslation.js'
+
 const vocabularyByWord = new Map(vocabulary.map((entry) => [entry.word, entry]))
 
 function getEntry(word, category) {
@@ -10,7 +12,7 @@ function getEntry(word, category) {
   return entry
 }
 
-const subjects = ['Suno', 'Sula', 'Suvana', 'Sulana', 'Suvélin'].map((word) =>
+const subjects = ['Suno', 'Sula', 'Suvé', 'Suvana', 'Sulana', 'Suvélin'].map((word) =>
   getEntry(word, 'Pronouns')
 )
 
@@ -70,9 +72,3 @@ export const curatedSentences = subjects.flatMap((subject) =>
     }
   })
 )
-
-export function getEnglishTranslation({ subject, verb, object, englishArticle }) {
-  const englishSubject = subject.meaning.replace(/\s+\([^)]*\)$/, '')
-  const englishObject = `${englishArticle ? `${englishArticle} ` : ''}${object.meaning.toLowerCase()}`
-  return `${englishSubject} ${verb.meaning.toLowerCase()} ${englishObject}.`
-}

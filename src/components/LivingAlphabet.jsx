@@ -9,6 +9,24 @@ function LivingAlphabet({ initialChallenge }) {
     initialChallenge === 'symbolism-challenge' ? 'challenge' : 'discovery'
   )
 
+  function navigateGlyphGrid(event, index) {
+    const grid = event.currentTarget.parentElement
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+    let nextIndex = index
+
+    if (event.key === 'ArrowRight') nextIndex = Math.min(index + 1, alphabet.length - 1)
+    else if (event.key === 'ArrowLeft') nextIndex = Math.max(index - 1, 0)
+    else if (event.key === 'ArrowDown') nextIndex = Math.min(index + columns, alphabet.length - 1)
+    else if (event.key === 'ArrowUp') nextIndex = Math.max(index - columns, 0)
+    else if (event.key === 'Home') nextIndex = 0
+    else if (event.key === 'End') nextIndex = alphabet.length - 1
+    else return
+
+    event.preventDefault()
+    setSelectedGlyph(alphabet[nextIndex])
+    grid.children[nextIndex]?.focus()
+  }
+
   if (learningMode === 'challenge') {
  
     return (
@@ -53,9 +71,9 @@ function LivingAlphabet({ initialChallenge }) {
 
       </div>
 
-      <div className="alphabet-grid">
+      <div className="alphabet-grid" role="group" aria-label="Ætherian alphabet glyphs">
 
-        {alphabet.map((entry) => (
+        {alphabet.map((entry, index) => (
           <button
             key={entry.letter}
             className={`glyph-card ${
@@ -64,6 +82,7 @@ function LivingAlphabet({ initialChallenge }) {
                 : ''
             }`}
             aria-pressed={selectedGlyph.letter === entry.letter}
+            onKeyDown={(event) => navigateGlyphGrid(event, index)}
             onClick={() => setSelectedGlyph(entry)}
           >
             <span>{entry.letter}</span>

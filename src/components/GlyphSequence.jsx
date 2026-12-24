@@ -1,14 +1,24 @@
 import { alphabet } from '../data/alphabet.js'
+import { describeGlyphSequence } from '../data/glyphAccessibility.js'
 import Glyph from './Glyph.jsx'
 
 const glyphsByLetter = new Map(alphabet.map((entry) => [entry.letter, entry]))
 
-function GlyphSequence({ word, className = 'vocabulary-glyph-sequence', label }) {
+function GlyphSequence({
+  word,
+  className = 'vocabulary-glyph-sequence',
+  label,
+  hideSpelling = false
+}) {
+  const accessibleLabel = hideSpelling
+    ? `${label ?? 'Glyph sequence'}: ${describeGlyphSequence(word)}`
+    : label ?? `${word} glyph sequence`
+
   return (
     <div
       className={className}
       role="img"
-      aria-label={label ?? `${word} glyph sequence`}
+      aria-label={accessibleLabel}
     >
       {word.trim().split(/\s+/).filter(Boolean).map((token, tokenIndex) => (
         <span className="glyph-sequence-word" key={`${token}-${tokenIndex}`}>

@@ -11,6 +11,7 @@ import {
 import { curatedSentences, getEnglishTranslation } from '../data/translationSentences.js'
 import { vocabulary } from '../data/vocabulary.js'
 import { useLanguageProgress } from '../hooks/useLanguageProgress.js'
+import AccessibleGlyphDescription from './AccessibleGlyphDescription.jsx'
 import Glyph from './Glyph.jsx'
 import GlyphSequence from './GlyphSequence.jsx'
 
@@ -134,9 +135,12 @@ function PracticeSession({ mode, onReturn }) {
         {question.type === 'glyph' && (
           <>
             <div className="practice-glyph-prompt">
-              <span className="practice-highlight">{question.entry.letter}</span>
+              {question.task === 'glyph-meaning' && (
+                <span className="practice-highlight">{question.entry.letter}</span>
+              )}
               <Glyph entry={question.entry} featured />
             </div>
+            <AccessibleGlyphDescription word={question.entry.letter} />
             <h4>
               {question.task === 'glyph-meaning'
                 ? 'Which symbolic meaning belongs to this letter?'
@@ -155,11 +159,15 @@ function PracticeSession({ mode, onReturn }) {
                   word={question.entry.word}
                   className="vocabulary-glyph-sequence practice-glyph-sequence"
                   label="Vocabulary glyph sequence"
+                  hideSpelling
                 />
               ) : (
                 question.entry.word
               )}
             </div>
+            {question.task === 'glyph-to-meaning' && (
+              <AccessibleGlyphDescription word={question.entry.word} />
+            )}
             <h4>
               {question.task === 'meaning-to-word'
                 ? 'Choose the matching Ætherian word.'
