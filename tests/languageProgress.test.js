@@ -6,6 +6,7 @@ import {
   createEmptyLanguageProgress,
   LANGUAGE_PROGRESS_STORAGE_KEY,
   loadLanguageProgress,
+  recordPracticeSession,
   saveLanguageProgress
 } from '../src/data/languageProgress.js'
 
@@ -128,6 +129,26 @@ test('corrupted and unsupported saved versions recover with a warning', () => {
   assert.equal(unsupported.progress.version, 1)
 })
 
+test('older version-one progress loads with empty practice history', () => {
+  const storage = new MemoryStorage()
+  const legacyProgress = createEmptyLanguageProgress()
+  delete legacyProgress.practice
+  legacyProgress.challenges['symbolism-challenge'].attempts.push({
+    id: 'legacy-attempt',
+    correctAnswers: 4,
+    totalAnswers: 5,
+    startedAt: '2026-12-24T12:00:00.000Z',
+    completedAt: '2026-12-24T12:01:00.000Z',
+    itemOutcomes: []
+  })
+  storage.setItem(LANGUAGE_PROGRESS_STORAGE_KEY, JSON.stringify(legacyProgress))
+
+  const loaded = loadLanguageProgress(storage)
+  assert.equal(loaded.warning, null)
+  assert.equal(loaded.progress.challenges['symbolism-challenge'].bestScore.percentage, 80)
+  assert.equal(loaded.progress.practice.completedSessions, 0)
+})
+
 test('storage failures are surfaced without preventing in-memory progress', () => {
   const unavailableStorage = {
     getItem() {
@@ -140,4 +161,57 @@ test('storage failures are surfaced without preventing in-memory progress', () =
 
   assert.match(loadLanguageProgress(unavailableStorage).warning, /could not be read/)
   assert.match(saveLanguageProgress(createEmptyLanguageProgress(), unavailableStorage).warning, /could not be saved/)
+})
+
+test('practice sessions persist separately and never award challenge completion', () => {
+  const storage = new MemoryStorage()
+  const startTime = '2026-12-24T11:00:00.000Z'
+  let progress = createEmptyLanguageProgress()
+  progress = beginLanguageAttempt(
+    progress,
+    'symbolism-challenge',
+    'challenge-before-practice',
+    startTime
+  )
+  progress = completeLanguageAttempt(progress, {
+    challengeId: 'symbolism-challenge',
+    attemptId: 'challenge-before-practice',
+    correctAnswers: 3,
+    totalAnswers: 5,
+    startedAt: startTime,
+    completedAt: '2026-12-24T11:01:00.000Z'
+  })
+  const challengeRecordsBefore = JSON.stringify(progress.challenges)
+  const sessionInput = {
+    sessionId: 'practice-1',
+    mode: 'recommended',
+    correctAnswers: 4,
+    totalAnswers: 5,
+    startedAt: '2026-12-24T12:00:00.000Z',
+    completedAt: '2026-12-24T12:05:00.000Z',
+    itemOutcomes: [
+      { type: 'glyph', id: 'A', correct: true },
+      { type: 'vocabulary', id: 'Tal', correct: false },
+      { type: 'sentence', id: 'Suvana Tal Lin', correct: true }
+    ]
+  }
+
+  const completed = recordPracticeSession(progress, sessionInput)
+  const duplicate = recordPracticeSession(completed, sessionInput)
+
+  assert.equal(duplicate, completed, 'duplicate practice completion must be ignored')
+  assert.equal(completed.practice.completedSessions, 1)
+  assert.equal(completed.practice.correctAnswers, 4)
+  assert.equal(completed.practice.totalAnswers, 5)
+  assert.equal(JSON.stringify(completed.challenges), challengeRecordsBefore)
+  assert.equal(completed.challenges['symbolism-challenge'].completedAttempts, 1)
+  assert.equal(completed.challenges['symbolism-challenge'].bestScore.percentage, 60)
+  assert.equal(completed.challenges['vocabulary-aetherian-to-english'].bestScore, null)
+
+  saveLanguageProgress(completed, storage)
+  const reloaded = loadLanguageProgress(storage)
+  assert.equal(reloaded.progress.practice.sessions[0].itemOutcomes.length, 3)
+  assert.equal(reloaded.progress.practice.bestScore.percentage, 80)
+  assert.equal(reloaded.progress.challenges['symbolism-challenge'].completedAttempts, 1)
+  assert.equal(reloaded.progress.challenges['symbolism-challenge'].bestScore.percentage, 60)
 })

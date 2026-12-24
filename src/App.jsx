@@ -3,6 +3,7 @@ import VocabularyLibrary from './components/VocabularyLibrary.jsx'
 import TranslationChamber from './components/TranslationChamber.jsx'
 import CipherVault from './components/CipherVault.jsx'
 import CitizenLanguageJourney from './components/CitizenLanguageJourney.jsx'
+import IntelligentPractice from './components/IntelligentPractice.jsx'
 import { languageChallenges } from './data/languageProgress.js'
 import { useState, useEffect, useRef } from 'react'
 import './Codexus.css'
@@ -153,6 +154,8 @@ function App() {
             <CipherVault initialChallenge={journeyTargetChallenge} />
           ) : activeSection.id === 'journey' ? (
             <CitizenLanguageJourney onNavigate={navigateToChallenge} />
+          ) : activeSection.id === 'practice' ? (
+            <IntelligentPractice />
           ) : (
             <p>This exhibit is in development.</p>
           )}

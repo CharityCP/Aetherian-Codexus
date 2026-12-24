@@ -54,6 +54,7 @@ export const languageChallenges = [
 ]
 
 const challengeIds = new Set(languageChallenges.map(({ id }) => id))
+const practiceModes = new Set(['recommended', 'glyph', 'vocabulary', 'mixed'])
 
 function emptyChallengeRecord() {
   return {
@@ -79,7 +80,8 @@ export function createEmptyLanguageProgress() {
     items: {
       glyph: {},
       vocabulary: {}
-    }
+    },
+    practice: summarizePracticeSessions([])
   }
 }
 
@@ -220,6 +222,92 @@ function buildItemPerformance(challenges) {
   return items
 }
 
+function normalizePracticeOutcomes(outcomes) {
+  if (!Array.isArray(outcomes)) return []
+
+  const seen = new Set()
+  return outcomes.flatMap((outcome) => {
+    if (
+      !outcome ||
+      !['glyph', 'vocabulary', 'sentence'].includes(outcome.type) ||
+      typeof outcome.id !== 'string' ||
+      outcome.id.length === 0 ||
+      typeof outcome.correct !== 'boolean'
+    ) {
+      return []
+    }
+
+    const key = `${outcome.type}:${outcome.id}`
+    if (seen.has(key)) return []
+    seen.add(key)
+    return [{ type: outcome.type, id: outcome.id, correct: outcome.correct }]
+  })
+}
+
+function normalizePracticeSession(session) {
+  if (
+    !session ||
+    typeof session.id !== 'string' ||
+    !session.id ||
+    !practiceModes.has(session.mode) ||
+    !isCount(session.correctAnswers) ||
+    !Number.isInteger(session.totalAnswers) ||
+    session.totalAnswers <= 0 ||
+    session.correctAnswers > session.totalAnswers ||
+    !isTimestamp(session.startedAt) ||
+    !isTimestamp(session.completedAt)
+  ) {
+    return null
+  }
+
+  return {
+    id: session.id,
+    mode: session.mode,
+    correctAnswers: session.correctAnswers,
+    totalAnswers: session.totalAnswers,
+    startedAt: session.startedAt,
+    completedAt: session.completedAt,
+    itemOutcomes: normalizePracticeOutcomes(session.itemOutcomes)
+  }
+}
+
+function summarizePracticeSessions(sessions) {
+  const bestScore = sessions.reduce((best, session) => {
+    const score = {
+      correctAnswers: session.correctAnswers,
+      totalAnswers: session.totalAnswers,
+      percentage: Math.round((session.correctAnswers / session.totalAnswers) * 100),
+      completedAt: session.completedAt
+    }
+    return !best || score.percentage > best.percentage ? score : best
+  }, null)
+
+  return {
+    sessions,
+    completedSessions: sessions.length,
+    correctAnswers: sessions.reduce((sum, session) => sum + session.correctAnswers, 0),
+    totalAnswers: sessions.reduce((sum, session) => sum + session.totalAnswers, 0),
+    bestScore,
+    firstSessionAt: sessions[0]?.startedAt ?? null,
+    lastSessionAt: sessions.at(-1)?.completedAt ?? null
+  }
+}
+
+function normalizePractice(value) {
+  if (!value || !Array.isArray(value.sessions)) {
+    return summarizePracticeSessions([])
+  }
+
+  const seenSessionIds = new Set()
+  const sessions = value.sessions.flatMap((rawSession) => {
+    const session = normalizePracticeSession(rawSession)
+    if (!session || seenSessionIds.has(session.id)) return []
+    seenSessionIds.add(session.id)
+    return [session]
+  })
+  return summarizePracticeSessions(sessions)
+}
+
 function normalizeActiveAttempt(activeAttempt) {
   if (
     !activeAttempt ||
@@ -263,7 +351,8 @@ export function normalizeLanguageProgress(value) {
   return {
     version: LANGUAGE_PROGRESS_VERSION,
     challenges,
-    items: buildItemPerformance(challenges)
+    items: buildItemPerformance(challenges),
+    practice: normalizePractice(value.practice)
   }
 }
 
@@ -414,5 +503,49 @@ export function completeLanguageAttempt(progress, input) {
     ...progress,
     challenges,
     items: buildItemPerformance(challenges)
+  }
+}
+
+export function recordPracticeSession(progress, input) {
+  const {
+    sessionId,
+    mode,
+    correctAnswers,
+    totalAnswers,
+    startedAt,
+    completedAt,
+    itemOutcomes = []
+  } = input
+
+  if (
+    typeof sessionId !== 'string' ||
+    !sessionId ||
+    !practiceModes.has(mode) ||
+    !isCount(correctAnswers) ||
+    !Number.isInteger(totalAnswers) ||
+    totalAnswers <= 0 ||
+    correctAnswers > totalAnswers ||
+    !isTimestamp(startedAt) ||
+    !isTimestamp(completedAt)
+  ) {
+    throw new Error('A completed practice session requires a valid mode, score and timestamps.')
+  }
+
+  if (progress.practice.sessions.some((session) => session.id === sessionId)) {
+    return progress
+  }
+
+  const session = {
+    id: sessionId,
+    mode,
+    correctAnswers,
+    totalAnswers,
+    startedAt,
+    completedAt,
+    itemOutcomes: normalizePracticeOutcomes(itemOutcomes)
+  }
+  return {
+    ...progress,
+    practice: summarizePracticeSessions([...progress.practice.sessions, session])
   }
 }

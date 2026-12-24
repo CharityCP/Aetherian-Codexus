@@ -9,6 +9,7 @@ import {
   completeLanguageAttempt,
   createEmptyLanguageProgress,
   loadLanguageProgress,
+  recordPracticeSession as recordPracticeSessionData,
   saveLanguageProgress
 } from '../data/languageProgress.js'
 
@@ -44,13 +45,27 @@ export function LanguageProgressProvider({ children }) {
     }
   }, [commitProgress])
 
+  const recordPracticeSession = useCallback((session) => {
+    const nextProgress = recordPracticeSessionData(progressRef.current, session)
+    if (nextProgress !== progressRef.current) {
+      commitProgress(nextProgress)
+    }
+  }, [commitProgress])
+
   const resetProgress = useCallback(() => {
     commitProgress(createEmptyLanguageProgress())
   }, [commitProgress])
 
   return (
     <LanguageProgressContext.Provider
-      value={{ progress, storageWarning, startAttempt, recordAttempt, resetProgress }}
+      value={{
+        progress,
+        storageWarning,
+        startAttempt,
+        recordAttempt,
+        recordPracticeSession,
+        resetProgress
+      }}
     >
       {children}
     </LanguageProgressContext.Provider>

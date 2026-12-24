@@ -20,3 +20,9 @@ If you are developing a production application, we recommend using TypeScript wi
 The Language Journey tracks completed attempts across the eight existing challenges, including first, latest, and best scores. Progress is stored locally in the browser under `aetherian-codexus:language-progress:v1`; it is not account-synced. The exhibit provides a confirmed reset action. An 80% best score marks a challenge as mastered, while language ranks require sequential mastery and are separate from citizenship clearance.
 
 Run the persistence tests with `npm test`.
+
+## Intelligent Practice
+
+Intelligent Practice currently uses deterministic, rule-based recommendations from local challenge and practice performance. It does not call an AI model or external service. The practice history shares the versioned Language Progress record while remaining separate from challenge completion, mastery, and language rank calculations.
+
+The component and practice-data boundary are intended to support a future integration with the Synth Nova Intelligence Core. That future connection will require a separately reviewed design; this release adds no API keys, external AI services, authentication, or paid dependencies.

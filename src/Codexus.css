@@ -2032,3 +2032,256 @@ button:focus-visible {
     flex-direction: column;
   }
 }
+
+.intelligent-practice {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.practice-intro,
+.practice-history,
+.practice-mode-card {
+  border: 1px solid #74e2db66;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #102f40, #071f2b);
+  box-shadow: inset 0 0 24px rgba(116, 226, 219, 0.05);
+}
+
+.practice-intro {
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.practice-kicker,
+.practice-mode-label {
+  color: var(--teal);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+}
+
+.practice-intro h3,
+.practice-history h3 {
+  margin: 8px 0;
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.practice-intro > p {
+  max-width: 850px;
+  line-height: 1.5;
+}
+
+.practice-logic-disclosure,
+.practice-foundation-note {
+  margin-bottom: 0;
+  padding: 12px 15px;
+  border-left: 3px solid var(--teal);
+  color: #c4dfdb;
+  background: rgba(116, 226, 219, 0.07);
+}
+
+.practice-foundation-note {
+  border-left-color: var(--gold);
+  color: var(--gold);
+  background: rgba(229, 199, 133, 0.07);
+}
+
+.practice-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.practice-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 220px;
+  padding: 22px;
+  transition: 0.25s ease;
+}
+
+.practice-mode-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(116, 226, 219, 0.2);
+  transform: translateY(-2px);
+}
+
+.practice-mode-index {
+  color: var(--teal);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.practice-mode-card h4 {
+  margin: 12px 0 4px;
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.05rem;
+}
+
+.practice-mode-card p {
+  margin: 5px 0 16px;
+  line-height: 1.45;
+}
+
+.practice-mode-card .challenge-launch {
+  margin: auto 0 0;
+}
+
+.practice-history {
+  padding: 20px 24px;
+}
+
+.practice-history h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.practice-history p {
+  margin-bottom: 0;
+}
+
+.practice-session-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.practice-session-heading h3 {
+  margin: 7px 0 0;
+}
+
+.practice-session-heading .return-button {
+  flex: 0 0 auto;
+}
+
+.practice-glyph-prompt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 150px;
+  margin: 18px 0;
+}
+
+.practice-highlight {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  text-shadow: 0 0 20px rgba(229, 199, 133, 0.4);
+}
+
+.practice-glyph-prompt .featured-glyph-art {
+  width: 100px;
+  height: 100px;
+}
+
+.practice-glyph-prompt .glyph-symbol {
+  font-size: 5rem;
+}
+
+.practice-question > h4 {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+}
+
+.practice-question-prompt {
+  margin: 24px 0 12px;
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.35;
+  text-shadow: 0 0 16px rgba(229, 199, 133, 0.25);
+}
+
+.practice-glyph-sequence {
+  margin: 16px auto;
+}
+
+.practice-options button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.practice-sentence-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.practice-sentence-options button {
+  min-height: 125px;
+  padding: 14px 10px;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.practice-choice-glyphs {
+  min-height: 38px;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.practice-feedback p {
+  color: var(--gold);
+}
+
+.practice-correct-sentence {
+  margin: 12px auto;
+}
+
+.practice-result-score {
+  display: block;
+  margin: 16px 0;
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  text-shadow: 0 0 20px rgba(229, 199, 133, 0.38);
+}
+
+.practice-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.practice-session-actions .challenge-launch {
+  margin: 18px 0;
+}
+
+@media (max-width: 650px) {
+  .practice-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-session-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .practice-glyph-prompt .featured-glyph-art {
+    width: 76px;
+    height: 76px;
+  }
+
+  .practice-glyph-prompt .glyph-symbol {
+    font-size: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-mode-card {
+    transition: none;
+  }
+}
