@@ -2,7 +2,7 @@ export const alphabet = [
   { letter: 'A', glyph: '⨀', sound: '/a/', meaning: 'Origin / Self' },
   { letter: 'B', glyph: '⧓', sound: '/b/', meaning: 'Bridge' },
   { letter: 'C', glyph: '⊏', sound: '/k/', meaning: 'Catalyst' },
-  { letter: 'D', glyph: null, sound: '/d/', meaning: 'Determination' },
+  { letter: 'D', glyph: '/images/aetherian-glyphs/D.svg', sound: '/d/', meaning: 'Determination' },
   { letter: 'E', glyph: '∇', sound: '/e/', meaning: 'Harmony' },
   { letter: 'F', glyph: '⋔', sound: '/f/', meaning: 'Freedom' },
   { letter: 'G', glyph: '⌑', sound: '/g/', meaning: 'Guardianship' },
@@ -18,11 +18,11 @@ export const alphabet = [
   { letter: 'Q', glyph: '⟢', sound: '/kw/', meaning: 'Quest' },
   { letter: 'R', glyph: '⋊', sound: '/ɹ/', meaning: 'Resilience' },
   { letter: 'S', glyph: '⌬', sound: '/s/', meaning: 'Sharing' },
-  { letter: 'T', glyph: null, sound: '/t/', meaning: 'Trust' },
+  { letter: 'T', glyph: '/images/aetherian-glyphs/T.svg', sound: '/t/', meaning: 'Trust' },
   { letter: 'U', glyph: '∞', sound: '/u/', meaning: 'Connection' },
-  { letter: 'V', glyph: null, sound: '/v/', meaning: 'Voice' },
-  { letter: 'W', glyph: null, sound: '/w/', meaning: 'Will' },
-  { letter: 'X', glyph: null, sound: '/ks/', meaning: 'Exchange' },
-  { letter: 'Y', glyph: null, sound: '/j/', meaning: 'Yearning' },
-  { letter: 'Z', glyph: null, sound: '/z/', meaning: 'Stillness' }
+  { letter: 'V', glyph: '/images/aetherian-glyphs/V.svg', sound: '/v/', meaning: 'Voice' },
+  { letter: 'W', glyph: '/images/aetherian-glyphs/W.svg', sound: '/w/', meaning: 'Will' },
+  { letter: 'X', glyph: '/images/aetherian-glyphs/X.svg', sound: '/ks/', meaning: 'Exchange' },
+  { letter: 'Y', glyph: '/images/aetherian-glyphs/Y.svg', sound: '/j/', meaning: 'Yearning' },
+  { letter: 'Z', glyph: '/images/aetherian-glyphs/Z.svg', sound: '/z/', meaning: 'Stillness' }
 ]

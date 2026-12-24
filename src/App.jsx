@@ -1,4 +1,5 @@
 import LivingAlphabet from './components/LivingAlphabet.jsx'
+import VocabularyLibrary from './components/VocabularyLibrary.jsx'
 import { useState, useEffect, useRef } from 'react'
 import './Codexus.css'
 const museumSections = [
@@ -32,14 +33,6 @@ const museumSections = [
     title: 'Intelligent Practice',
     description: 'Explore personalized language learning and future AI-assisted instruction.'
   }
-]
-
-const vocabulary = [
-  { word: 'Tal', meaning: 'Create' },
-  { word: 'Lin', meaning: 'Light' },
-  { word: 'Zoi', meaning: 'Time' },
-  { word: 'Kai', meaning: 'Memory' },
-  { word: 'Var', meaning: 'Shadow' }
 ]
 
 function App() {
@@ -129,14 +122,7 @@ useEffect(() => {
           {activeSection.id === 'alphabet' ? (
             <LivingAlphabet />
           ) : activeSection.id === 'vocabulary' ? (
-            <div className="vocabulary-grid">
-              {vocabulary.map(entry => (
-                <article key={entry.word}>
-                  <h3>{entry.word}</h3>
-                  <p>{entry.meaning}</p>
-                </article>
-              ))}
-            </div>
+            <VocabularyLibrary />
           ) : (
             <p>This exhibit is in development.</p>
           )}

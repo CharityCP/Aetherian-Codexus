@@ -1,6 +1,7 @@
 import AlphabetChallenge from './AlphabetChallenge.jsx'
 import { useState } from 'react'
 import { alphabet } from '../data/alphabet.js'
+import Glyph from './Glyph.jsx'
 
 function LivingAlphabet() {
   const [selectedGlyph, setSelectedGlyph] = useState(alphabet[0])
@@ -41,17 +42,11 @@ function LivingAlphabet() {
           {selectedGlyph.letter}
         </span>
 
-        <span className="featured-glyph">
-          {selectedGlyph.glyph ?? selectedGlyph.letter}
-        </span>
+        <Glyph entry={selectedGlyph} featured />
 
         <h3>{selectedGlyph.meaning}</h3>
 
         <p>Phonetic Sound: {selectedGlyph.sound}</p>
-
-        {!selectedGlyph.glyph && (
-          <p>Original glyph artwork pending.</p>
-        )}
 
       </div>
 
@@ -69,9 +64,7 @@ function LivingAlphabet() {
             onClick={() => setSelectedGlyph(entry)}
           >
             <span>{entry.letter}</span>
-            <span className="glyph-symbol">
-              {entry.glyph ?? '—'}
-            </span>
+            <Glyph entry={entry} />
             <span>{entry.meaning}</span>
           </button>
         ))}
