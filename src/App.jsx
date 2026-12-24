@@ -4,6 +4,7 @@ import TranslationChamber from './components/TranslationChamber.jsx'
 import CipherVault from './components/CipherVault.jsx'
 import CitizenLanguageJourney from './components/CitizenLanguageJourney.jsx'
 import IntelligentPractice from './components/IntelligentPractice.jsx'
+import CulturalConnections from './components/CulturalConnections.jsx'
 import { languageChallenges } from './data/languageProgress.js'
 import { useState, useEffect, useRef } from 'react'
 import './Codexus.css'
@@ -163,13 +164,7 @@ function App() {
         </section>
       )}
 
-      <section className="cultural-connections">
-        <h2>Cultural Connections</h2>
-        <p>
-          Explore how cultures contribute to communication,
-          shared understanding and unity.
-        </p>
-      </section>
+      <CulturalConnections />
 
       <footer className="museum-footer">
         <p>Synth Nova Chronicles</p>

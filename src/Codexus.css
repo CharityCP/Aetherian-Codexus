@@ -2285,3 +2285,225 @@ button:focus-visible {
     transition: none;
   }
 }
+
+.cultural-connections {
+  display: grid;
+  gap: 24px;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(116, 226, 219, 0.08), transparent 38%),
+    #0c2939;
+}
+
+.culture-intro {
+  max-width: 900px;
+}
+
+.culture-kicker,
+.culture-section-index {
+  color: var(--teal);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1.7px;
+}
+
+.culture-intro h2,
+.culture-theme h3,
+.culture-vocabulary h3,
+.culture-reflections h3 {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.culture-intro h2 {
+  margin: 10px 0;
+}
+
+.culture-intro p,
+.culture-theme p,
+.culture-vocabulary-copy > p {
+  line-height: 1.55;
+}
+
+.culture-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.culture-theme {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #74e2db55;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #102f40, #071f2b);
+  box-shadow: inset 0 0 20px rgba(116, 226, 219, 0.05);
+}
+
+.culture-theme h3 {
+  margin: 10px 0;
+  font-size: 1.05rem;
+}
+
+.culture-theme p:last-child {
+  margin-bottom: 0;
+}
+
+.culture-purpose {
+  border-color: #e5c78577;
+}
+
+.culture-vocabulary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+  gap: 20px;
+  align-items: stretch;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #74e2db88;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 90% 50%, rgba(116, 226, 219, 0.12), transparent 48%),
+    linear-gradient(145deg, #102f40, #071f2b);
+}
+
+.culture-vocabulary h3,
+.culture-reflections h3 {
+  margin: 8px 0;
+}
+
+.culture-word-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.culture-word-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid #32636b;
+  border-radius: 7px;
+  color: var(--teal);
+  background: #0b2534;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.culture-word-choice strong {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.culture-word-choice span {
+  font-size: 0.95rem;
+}
+
+.culture-word-choice:hover,
+.culture-word-choice[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(116, 226, 219, 0.22);
+  transform: translateY(-2px);
+}
+
+.culture-featured-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 230px;
+  padding: 20px;
+  border: 1px solid #74e2db66;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at center, #164354, #071f2b 72%);
+  text-align: center;
+  box-shadow: inset 0 0 24px rgba(116, 226, 219, 0.07);
+}
+
+.culture-featured-word > span {
+  color: var(--teal);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+}
+
+.culture-featured-word h4 {
+  margin: 0;
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem;
+}
+
+.culture-featured-word p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.culture-featured-word small {
+  color: #9fc6c2;
+}
+
+.culture-glyph-sequence {
+  min-height: 48px;
+}
+
+.culture-glyph-sequence .vocabulary-sequence-glyph {
+  width: 34px;
+  height: 44px;
+}
+
+.culture-glyph-sequence .glyph-symbol {
+  font-size: 1.8rem;
+}
+
+.culture-glyph-sequence .glyph-art {
+  width: 32px;
+  height: 32px;
+}
+
+.culture-reflections {
+  padding: clamp(18px, 3vw, 26px);
+  border-left: 3px solid var(--gold);
+  background: rgba(229, 199, 133, 0.06);
+}
+
+.culture-reflections h3 {
+  font-size: 1.05rem;
+}
+
+.culture-reflections ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+  padding-left: 22px;
+}
+
+.culture-reflections li {
+  padding: 4px 8px 4px 2px;
+  line-height: 1.5;
+}
+
+.culture-word-choice:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .culture-section-grid,
+  .culture-vocabulary {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-reflections ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culture-word-choice {
+    transition: none;
+  }
+}
