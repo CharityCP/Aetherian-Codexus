@@ -1,6 +1,7 @@
 import LivingAlphabet from './components/LivingAlphabet.jsx'
 import VocabularyLibrary from './components/VocabularyLibrary.jsx'
 import TranslationChamber from './components/TranslationChamber.jsx'
+import CipherVault from './components/CipherVault.jsx'
 import { useState, useEffect, useRef } from 'react'
 import './Codexus.css'
 const museumSections = [
@@ -126,6 +127,8 @@ useEffect(() => {
             <VocabularyLibrary />
           ) : activeSection.id === 'translation' ? (
             <TranslationChamber />
+          ) : activeSection.id === 'cipher' ? (
+            <CipherVault />
           ) : (
             <p>This exhibit is in development.</p>
           )}
